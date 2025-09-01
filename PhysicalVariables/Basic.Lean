@@ -205,26 +205,26 @@ def candela (B : Type u) (V : Type v) [Field V] [HasBaseLuminosity B] :
 def SpeedOfLight (B : Type u) (V : Type v) [Field V]   [HasBaseLength B] [HasBaseTime B] :
   PhysicalVariable B V := 299792458 • meter B V/second B V
 
-def PlancksConstant (B : Type u) (V : Type v) [Field V] [HasBaseLength B] [HasBaseTime B] [HasBaseMass B] [Pow V V] [SMul Float V]:
-  PhysicalVariable B V := 6.62607015e-34•(kilogram B V * (meter B V)^ (2 : V) / second B V)
+def PlancksConstant (B : Type u) (V : Type v) [Field V] [HasBaseLength B] [HasBaseTime B] [HasBaseMass B] [SMul Float V]:
+  PhysicalVariable B V := 6.62607015e-34•(kilogram B V * (meter B V)^ 2 / second B V)
 
 def ElementaryCharge (B : Type u) (V : Type v) [Field V] [HasBaseCurrent B] [HasBaseTime B] [SMul Float V]:
   PhysicalVariable B V := 1.602176634e-19 • (ampere B V * second B V)
 
 def BoltzmannConstant (B : Type u) (V : Type v) [Field V]
-  [HasBaseLength B] [HasBaseTime B] [HasBaseTemperature B] [Pow V V] [SMul Float V] :
-  PhysicalVariable B V := 1.380649e-23 • ((meter B V)^(2:V) / ((second B V)^(2:V) * kelvin B V))
+  [HasBaseLength B] [HasBaseTime B] [HasBaseTemperature B] [HasBaseMass B]  [SMul Float V] :
+  PhysicalVariable B V := 1.380649e-23 • (kilogram B V * (meter B V)^2 / ((second B V)^2 * kelvin B V))
 
-def AvogadrosNumber (B : Type u) (V : Type v) [Field V] [HasBaseAmount B] [Pow V V] [SMul Float V]:
-  PhysicalVariable B V := 6.02214076e23 • (mole B V)^(-1:V)
+def AvogadrosNumber (B : Type u) (V : Type v) [Field V] [HasBaseAmount B] [SMul Float V]:
+  PhysicalVariable B V := 6.02214076e23 • (mole B V)^(-1)
 
-def steradian (B : Type u) (V : Type v) [Field V] [HasBaseLength B] [Pow V V] :
-  PhysicalVariable B V := 1 • (meter B V)^(2:V) / (meter B V)^(2:V)
+def steradian (B : Type u) (V : Type v) [Field V] [HasBaseLength B] :
+  PhysicalVariable B V := 1 • (meter B V)^2 / (meter B V)^2
 
 -- redo once you define EM spectrum
-def MonochromaticRadiation540THz (B : Type u) (V : Type v) [Field V] [Pow V V]
+def MonochromaticRadiation540THz (B : Type u) (V : Type v) [Field V]
   [HasBaseLength B] [HasBaseTime B] [HasBaseMass B] [HasBaseLuminosity B] :
-  PhysicalVariable B V := 683 • (candela B V* steradian B V / (kilogram B V * (meter  B V)^(2:V) * (second B V)^(3:V)))
+  PhysicalVariable B V := 683 • (candela B V* steradian B V / (kilogram B V * (meter  B V)^2 * (second B V)^3))
 
 def centimeter (B : Type u) (V : Type v) [Field V] [HasBaseLength B] :
   PhysicalVariable B V := (1/100)•meter B V
@@ -234,3 +234,9 @@ def inch (B : Type u) (V : Type v) [Field V] [HasBaseLength B] :
 
 def millisecond (B : Type u) (V : Type v) [Field V] [HasBaseTime B] :
   PhysicalVariable B V := (1/100) • second B V
+
+def nanometer (B : Type u) (V : Type v) [Field V] [HasBaseLength B] :
+  PhysicalVariable B V := (1/1000000000)•meter B V
+
+def joule (B : Type u) (V : Type v) [Field V] [HasBaseLength B] [HasBaseTime B] [HasBaseMass B]
+  := (kilogram B V * (meter B V)^2 / ((second B V)^2))

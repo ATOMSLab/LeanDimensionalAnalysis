@@ -56,7 +56,7 @@ attribute [instance] HasBaseTemperature.dec
 attribute [instance] HasBaseLuminosity.dec
 attribute [instance] HasBaseCurrency.dec
 
-
+#eval Lean.versionString
 /-!
 ### Def of dimensions and its properties
 -/
