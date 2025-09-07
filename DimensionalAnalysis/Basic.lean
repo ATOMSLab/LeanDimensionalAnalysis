@@ -1,6 +1,4 @@
-import Mathlib.Tactic
-import Mathlib.Data.Matrix.Notation
-import Mathlib.Data.Matrix.Rank
+import Mathlib.LinearAlgebra.Matrix.Rank
 
 universe u v
 

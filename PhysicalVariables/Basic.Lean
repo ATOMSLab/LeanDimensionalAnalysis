@@ -1,4 +1,5 @@
 import DimensionalAnalysis.Dimensions
+import Mathlib.Analysis.Calculus.Deriv.Basic
 universe u v
 -- Defining physical variables and PhysicalVariables
 
@@ -82,7 +83,7 @@ protected def to_val_fun {B : Type u} {V : Type v} [Field V] (f : PhysicalVariab
 protected def to_dim_fun {B : Type u} {V : Type v} [Field V] (f : PhysicalVariable B V → PhysicalVariable B V) : (dimension B V) → (dimension B V)
 | d => (f ⟨0,d⟩).dim
 
-protected def deriv {B : Type u} {V : Type v} [NontriviallyNormedField V] (f : PhysicalVariable B V → PhysicalVariable B V)
+protected noncomputable def deriv {B : Type u} {V : Type v} [NontriviallyNormedField V] (f : PhysicalVariable B V → PhysicalVariable B V)
 (x : PhysicalVariable B V) : PhysicalVariable B V :=
   let val' := deriv (PhysicalVariable.to_val_fun f) x.value
   let dim' := dimension.derivative (PhysicalVariable.to_dim_fun f) x.dim

@@ -1,12 +1,12 @@
 import DimensionalAnalysis.Dimensions
-
-variable {α} [HasBaseLength α] [HasBaseTime α] [HasBaseMass α]
+universe u v
+variable {B : Type u} {E : Type v} [CommRing E] [HasBaseLength B] [HasBaseTime B]
 open dimension
-theorem accel_eq_vel_div_time : acceleration α = velocity α / time α := by
+theorem accel_eq_vel_div_time : acceleration B E = velocity B E / time B E := by
   rw[acceleration,velocity,pow_two,div_div]
-
-theorem reynolds_eq_dimless : reynolds_number α = dimensionless α ℤ := by
+variable [HasBaseMass B]
+theorem reynolds_eq_dimless : reynolds_number B E = dimensionless B E := by
   rw [reynolds_number,mass_density,volume,velocity,dynamic_viscocity, ← one_eq_dimensionless, div_eq_one]
-  rw [mul_assoc,mul_comm (length α/time α),mul_div,pow_three,
-  ← mul_div_assoc,mul_comm,← mul_div_assoc,mul_comm _ (length α * length α), mul_div_mul_comm,
-  ← div_one (length α * length α),div_div_div_cancel_left,div_one,one_mul,div_div]
+  rw [mul_assoc,mul_comm (length B E/time B E),mul_div,pow_three,
+  ← mul_div_assoc,mul_comm,← mul_div_assoc,mul_comm _ (length B E * length B E), mul_div_mul_comm,
+  ← div_one (length B E * length B E),div_div_div_cancel_left,div_one,one_mul,div_div]
