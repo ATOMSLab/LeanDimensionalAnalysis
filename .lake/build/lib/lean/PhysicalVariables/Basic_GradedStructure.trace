@@ -1,0 +1,33 @@
+{"synthetic": false,
+ "outputs":
+ {"o": ["15366813668477463591"],
+  "i": "6163480160672835349",
+  "c": "3666613318939985375"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\packages\\Cli\\.lake\\build\\lib\\lean;C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\packages\\batteries\\.lake\\build\\lib\\lean;C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\packages\\Qq\\.lake\\build\\lib\\lean;C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\packages\\aesop\\.lake\\build\\lib\\lean;C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\packages\\proofwidgets\\.lake\\build\\lib\\lean;C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\packages\\importGraph\\.lake\\build\\lib\\lean;C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\packages\\LeanSearchClient\\.lake\\build\\lib\\lean;C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\packages\\plausible\\.lake\\build\\lib\\lean;C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\packages\\mathlib\\.lake\\build\\lib\\lean;C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\build\\lib\\lean c:\\Users\\Max Bobbin\\.elan\\toolchains\\leanprover--lean4---v4.23.0-rc2\\bin\\lean.exe C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\PhysicalVariables\\Basic_GradedStructure.lean -o C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\build\\lib\\lean\\PhysicalVariables\\Basic_GradedStructure.olean -i C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\build\\lib\\lean\\PhysicalVariables\\Basic_GradedStructure.ilean -c C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\build\\ir\\PhysicalVariables\\Basic_GradedStructure.c --setup C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\build\\ir\\PhysicalVariables\\Basic_GradedStructure.setup.json --json",
+   "level": "trace"}],
+ "inputs":
+ [["PhysicalVariables.Basic_GradedStructure:deps",
+   [["deps",
+     [["DimensionalAnalysis/PhysicalVariables:extraDep",
+       [["@DimensionalAnalysis:extraDep", "1723"]]],
+      ["imports",
+       [["DimensionalAnalysis.DimensionalHomogeneity transitive imports (legacy)",
+         "14165992924422085385"],
+        ["DimensionalAnalysis.DimensionalHomogeneity:importAllArts",
+         "9119531487614954543"]]]]],
+    ["libs",
+     [["import dynlibs", "1723"],
+      ["package external libraries", "1723"],
+      ["module dynlibs", "1723"],
+      ["module plugins", "1723"]]]]],
+  ["Lean 4.23.0, commit ad1a017949674a947f0d6794cbf7130d642c6530",
+   "2372534101328293747"],
+  ["C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\PhysicalVariables\\Basic_GradedStructure.lean",
+   "4160523570906857004"],
+  ["options",
+   [["-Dpp.unicode.fun=true", "11210593074386665387"],
+    ["-DautoImplicit=false", "5369888039164004816"]]],
+  ["Module.leanArgs: #[]", "1723"]],
+ "depHash": "4471184571161220008"}

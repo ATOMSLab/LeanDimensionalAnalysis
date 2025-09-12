@@ -54,7 +54,6 @@ attribute [instance] HasBaseTemperature.dec
 attribute [instance] HasBaseLuminosity.dec
 attribute [instance] HasBaseCurrency.dec
 
-#eval Lean.versionString
 /-!
 ### Def of dimensions and its properties
 -/
@@ -98,12 +97,9 @@ protected def div  : dimension B E → dimension B E → dimension B E
 
 -- Raising a dimension to a power results in multiplying each exponent by the power.
 
-protected def pow {E} [CommRing E]: dimension B E → E → dimension B E
-| a, n => fun i => n * (a i)
+protected def pow {E E2} [CommRing E] [SMul E2 E]: dimension B E → E2 → dimension B E
+| a, n => fun i => n • (a i)
 
-
-protected def npow {E} [CommRing E]: dimension B E → ℕ → dimension B E
-| a, n => fun i => n * (a i)
 
 -- Inequality operators only work if the dimensions are the same.
 protected def le  : dimension B E → dimension B E → Prop
@@ -117,8 +113,8 @@ noncomputable instance  : Sub (dimension B E) := ⟨dimension.sub⟩
 instance  : Mul (dimension B E) := ⟨dimension.mul⟩
 instance  : Div (dimension B E) := ⟨dimension.div⟩
 instance  {E} [CommRing E] : HPow (dimension B E) E (dimension B E) := ⟨dimension.pow⟩
-instance : Pow (dimension B E) E := ⟨dimension.pow⟩
-instance : Pow (dimension B E) ℕ := ⟨dimension.npow⟩
+instance {E E2} [CommRing E] [SMul E2 E] : HPow (dimension B E) E2 (dimension B E) := ⟨dimension.pow⟩
+instance {E} [CommRing E] : HPow (dimension B E) ℕ (dimension B E) := ⟨dimension.pow⟩
 instance  : Inv (dimension B E) := ⟨fun d => d^(-1:E)⟩
 instance  : LT (dimension B E) := ⟨dimension.lt⟩
 instance  : LE (dimension B E) := ⟨dimension.le⟩
@@ -171,9 +167,9 @@ Classical.epsilon $ fun Operator => ∀ dim , dim = 1 → Operator dim = 1
 @[simp] lemma mul_def'  (a b : dimension B E) : a * b = fun i => a i + b i := by rfl
 @[simp] lemma div_def  (a b : dimension B E) : a.div b = a / b := by rfl
 @[simp] lemma div_def'  (a b : dimension B E) : a / b = fun i => a i - b i := by rfl
-@[simp] lemma pow_def  (a : dimension B E) (b : E) : a.pow b = a^b := by rfl
-@[simp] lemma pow_def'   (a : dimension B E) (b : E) : a ^ b = fun i => b * (a i):= by rfl
-@[simp] lemma npow_def   (a : dimension B E) (b : ℕ) : a ^ b = fun i => b * (a i):= by rfl
+@[simp] lemma pow_def  {E2} [SMul E2 E] (a : dimension B E) (b : E2) : a.pow b = a^b := by rfl
+@[simp] lemma pow_def'  {E2} [SMul E2 E] (a : dimension B E) (b : E2) : a ^ b = fun i => b • (a i):= by rfl
+@[simp] lemma npow_def   (a : dimension B E) (b : ℕ) : a ^ b = fun i => b • (a i):= by rfl
 @[simp] lemma inv_def  (a : dimension B E) : a⁻¹ = a^(-1:E):= by rfl
 @[simp] lemma le_def  (a b : dimension B E) : a.le b ↔ a ≤ b := by rfl
 @[simp] lemma le_def'  (a : dimension B E) : a ≤ a := by

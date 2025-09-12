@@ -1,4 +1,4 @@
-import PhysicalVariables.Basic
+import PhysicalVariables.Basic_GradedStructure
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Pow
@@ -10,62 +10,54 @@ variable {B : Type u} {V : Type v} [Field V]
 
 open PhysicalVariable
 
-structure LJparams (B V) [Field V] [HasBaseLength B] [HasBaseTime B] [HasBaseMass B] where
-  (σ ε : PhysicalVariable B V)
-  (dimσ : σ.dim = dimension.length B V)
-  (dimε : ε.dim = dimension.energy B V)
-structure molecule (B V) [Field V] [HasBaseLength B] [HasBaseMass B] where
-(mass positionX positionY positionZ: PhysicalVariable B V)
-(hmass : mass.dim = dimension.mass B V)
-(hX : positionX.dim = dimension.length B V)
-(hY : positionY.dim = dimension.length B V)
-(hZ : positionZ.dim = dimension.length B V)
-
 
 -- Actual definition of the Lennard Jones potential with constrains on the dimensions
-noncomputable def LennardJonesPotentialEnergy {B V} [Field V] [HasBaseLength B] [HasBaseTime B] [HasBaseMass B]
- (p : LJparams B V) (r: PhysicalVariable B V):
-  PhysicalVariable B V := 4 • (p.ε * ((p.σ/r)^(12) - (p.σ/r)^6))
+noncomputable def LennardJonesPotentialEnergy {B V} [Field V] [HasBaseLength B] [HasBaseTime B] [HasBaseMass B] (σ : PhysicalVariable (dimension.length B V))
+(ε : PhysicalVariable (dimension.energy B V)) (r: PhysicalVariable (dimension.length B V)):
+  PhysicalVariable (dimension.energy B V) := 4 • ↑(ε * (↑(σ/r).Pow (12) - (σ/r).Pow 6))
 
-theorem LJ_zero_energy {B V} [Field V] [HasBaseLength B] [HasBaseTime B] [HasBaseMass B] (p : LJparams B V) (hσ : p.σ.value ≠ 0) :
-  LennardJonesPotentialEnergy p p.σ = ⟨0,dimension.energy B V⟩ := by
-  unfold LennardJonesPotentialEnergy
-  change (4 • (p.ε * ((p.σ / p.σ)^12 - (p.σ / p.σ)^6))) = { value := 0, dim := dimension.energy B V }
-  rw [PhysicalVariable.div_self_cancel hσ, PhysicalVariable.one_pow, PhysicalVariable.one_pow,
-      ← dimension.one_eq_dimensionless, one_pow, one_pow,PhysicalVariable.sub_def]
-  simp
-  rw [p.dimε, dimension.energy]
-  simp
-
-theorem LJ_eq {B V} [Field V] [HasBaseLength B] [HasBaseTime B] [HasBaseMass B] (p : LJparams B V) {r : PhysicalVariable B V} (hr : r.dim = dimension.length B V):
-  LennardJonesPotentialEnergy p r = ⟨4*(p.ε.value*((p.σ.value/r.value)^12-(p.σ.value/r.value)^6)),dimension.energy B V⟩ := by
+theorem LJ_zero_energy {B V} [Field V] [HasBaseLength B] [HasBaseTime B] [HasBaseMass B] (σ : PhysicalVariable (dimension.length B V))
+(ε : PhysicalVariable (dimension.energy B V)) (hσ : σ.value ≠ 0) :
+  LennardJonesPotentialEnergy σ ε σ  = ⟨0⟩ := by
   unfold LennardJonesPotentialEnergy
   simp
-  simp [p.dimε,p.dimσ,hr]
+  right
+  congr
+  simp
+  right
+  rw [div_self hσ, one_pow, one_pow, sub_eq_zero]
+  rfl
 
-theorem LJ_eq_val {B V} [Field V] [HasBaseLength B] [HasBaseTime B] [HasBaseMass B] (p : LJparams B V):
-  PhysicalVariable.to_val_fun (fun (r : PhysicalVariable B V) => LennardJonesPotentialEnergy p r) = fun r => (4*(p.ε.value*((p.σ.value/r)^12-(p.σ.value/r)^6))) := by
+
+theorem LJ_eq_val {B V} [Field V] [HasBaseLength B] [HasBaseTime B] [HasBaseMass B] (σ : PhysicalVariable (dimension.length B V))
+(ε : PhysicalVariable (dimension.energy B V)) :
+  PhysicalVariable.to_val_fun (fun (r : PhysicalVariable (dimension.length B V)) => LennardJonesPotentialEnergy σ ε r) = fun r => (4*(ε.value*((σ.value/r)^12-(σ.value/r)^6))) := by
   unfold LennardJonesPotentialEnergy
   unfold PhysicalVariable.to_val_fun
   funext b
   simp
+  left
+  rfl
 
 
-theorem LJ_deriv {B V} [NontriviallyNormedField V] [HasBaseLength B] [HasBaseTime B] [HasBaseMass B]  (p : LJparams B V)
-(r : PhysicalVariable B V) (hr0 : r.value ≠ 0) (hr : r.dim = dimension.length B V) : PhysicalVariable.deriv (LennardJonesPotentialEnergy p) r =  4• (p.ε * (-12•p.σ^12/r^13 + 6•p.σ^6/r^7)) := by
+theorem LJ_deriv {B V} [NontriviallyNormedField V] [HasBaseLength B] [HasBaseTime B] [HasBaseMass B] (σ : PhysicalVariable (dimension.length B V))
+(ε : PhysicalVariable (dimension.energy B V)) {r : PhysicalVariable (dimension.length B V)} (hr0 : r.value ≠ 0) :
+PhysicalVariable.deriv (LennardJonesPotentialEnergy σ ε) r =  4 • ↑(ε * (-12•↑(σ.Pow 12/r.Pow 13) + 6•σ.Pow 6/r.Pow 7)) := by
   rw [PhysicalVariable.deriv]
-  simp
-  constructor
   simp [LJ_eq_val]
-  have h : (fun x ↦ (p.σ.value / x) ^ 12) = fun x ↦ (p.σ.value)^12 / (x) ^ 12 := by
+  left
+  have h : (fun x ↦ (σ.value / x) ^ 12) = fun x ↦ (σ.value)^12 / (x) ^ 12 := by
     · funext x; rw [div_pow]
-  have h2 : (fun x ↦ (p.σ.value / x) ^ 6) = fun x ↦ (p.σ.value)^6 / (x) ^ 6 := by
+  have h2 : (fun x ↦ (σ.value / x) ^ 6) = fun x ↦ (σ.value)^6 / (x) ^ 6 := by
     · funext x; rw [div_pow]
-  left; left
   rw [deriv_fun_sub, h, h2, deriv_fun_div, deriv_fun_div, deriv_fun_pow]
   simp [deriv_const]
-  field_simp
-  · norm_num
+  congr
+  ring_nf
+  field_simp [hr0]
+  rw [mul_comm (r.value^6) (_-_),← div_eq_iff (pow_ne_zero 6 hr0),mul_div_assoc,sub_div, mul_comm _ 6, mul_div_assoc, div_self (pow_ne_zero 6 hr0),
+    mul_one,mul_sub,sub_right_inj, mul_assoc,mul_comm (r.value^7),← div_eq_iff (pow_ne_zero 7 hr0), show σ.value ^ 6 * (σ.value ^ 6 * 12 / r.value ^ 6) / r.value ^ 7 = 12*σ.value^12/r.value^13 by field_simp, mul_div_assoc]
+  rfl
   simp
   simp
   simp
@@ -76,16 +68,6 @@ theorem LJ_deriv {B V} [NontriviallyNormedField V] [HasBaseLength B] [HasBaseTim
   simp [h]
   aesop
   aesop
-  simp [dimension.derivative]
-  unfold PhysicalVariable.to_dim_fun
-  unfold LennardJonesPotentialEnergy
-  simp [hr, p.dimσ, p.dimε]
-  funext j
-  ring_nf
-  have h : (fun i ↦ 6 * dimension.length B V i - 7 * dimension.length B V i) = (fun i => -(dimension.length B V i)) := by
-    · funext i; ring_nf
-  simp
-  ring_nf
 
 
 

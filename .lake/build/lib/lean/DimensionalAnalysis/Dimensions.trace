@@ -1,8 +1,8 @@
 {"synthetic": false,
  "outputs":
- {"o": ["9507460342225074902"],
+ {"o": ["16268897359631458994"],
   "i": "4825207919206717372",
-  "c": "12424558194067406522"},
+  "c": "11103527875295809676"},
  "log":
  [{"message":
    ".> LEAN_PATH=C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\packages\\Cli\\.lake\\build\\lib\\lean;C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\packages\\batteries\\.lake\\build\\lib\\lean;C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\packages\\Qq\\.lake\\build\\lib\\lean;C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\packages\\aesop\\.lake\\build\\lib\\lean;C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\packages\\proofwidgets\\.lake\\build\\lib\\lean;C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\packages\\importGraph\\.lake\\build\\lib\\lean;C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\packages\\LeanSearchClient\\.lake\\build\\lib\\lean;C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\packages\\plausible\\.lake\\build\\lib\\lean;C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\packages\\mathlib\\.lake\\build\\lib\\lean;C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\build\\lib\\lean c:\\Users\\Max Bobbin\\.elan\\toolchains\\leanprover--lean4---v4.23.0-rc2\\bin\\lean.exe C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\DimensionalAnalysis\\Dimensions.lean -o C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\build\\lib\\lean\\DimensionalAnalysis\\Dimensions.olean -i C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\build\\lib\\lean\\DimensionalAnalysis\\Dimensions.ilean -c C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\build\\ir\\DimensionalAnalysis\\Dimensions.c --setup C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\build\\ir\\DimensionalAnalysis\\Dimensions.setup.json --json",
@@ -15,7 +15,7 @@
       ["imports",
        [["DimensionalAnalysis.Basic transitive imports (legacy)",
          "14952350447656902586"],
-        ["DimensionalAnalysis.Basic:importAllArts", "13343825467777581902"]]]]],
+        ["DimensionalAnalysis.Basic:importAllArts", "13786579913405344010"]]]]],
     ["libs",
      [["import dynlibs", "1723"],
       ["package external libraries", "1723"],
@@ -29,4 +29,4 @@
    [["-Dpp.unicode.fun=true", "11210593074386665387"],
     ["-DautoImplicit=false", "5369888039164004816"]]],
   ["Module.leanArgs: #[]", "1723"]],
- "depHash": "4338808147949425238"}
+ "depHash": "261601915426776570"}

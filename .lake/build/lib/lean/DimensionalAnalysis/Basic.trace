@@ -1,14 +1,12 @@
 {"synthetic": false,
  "outputs":
- {"o": ["13468853006483526936"],
-  "i": "17233162620093625948",
-  "c": "16545162636851886509"},
+ {"o": ["17996434569861523998"],
+  "i": "2182558387199127633",
+  "c": "5080513753720016271"},
  "log":
  [{"message":
    ".> LEAN_PATH=C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\packages\\Cli\\.lake\\build\\lib\\lean;C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\packages\\batteries\\.lake\\build\\lib\\lean;C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\packages\\Qq\\.lake\\build\\lib\\lean;C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\packages\\aesop\\.lake\\build\\lib\\lean;C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\packages\\proofwidgets\\.lake\\build\\lib\\lean;C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\packages\\importGraph\\.lake\\build\\lib\\lean;C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\packages\\LeanSearchClient\\.lake\\build\\lib\\lean;C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\packages\\plausible\\.lake\\build\\lib\\lean;C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\packages\\mathlib\\.lake\\build\\lib\\lean;C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\build\\lib\\lean c:\\Users\\Max Bobbin\\.elan\\toolchains\\leanprover--lean4---v4.23.0-rc2\\bin\\lean.exe C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\DimensionalAnalysis\\Basic.lean -o C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\build\\lib\\lean\\DimensionalAnalysis\\Basic.olean -i C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\build\\lib\\lean\\DimensionalAnalysis\\Basic.ilean -c C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\build\\ir\\DimensionalAnalysis\\Basic.c --setup C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\.lake\\build\\ir\\DimensionalAnalysis\\Basic.setup.json --json",
-   "level": "trace"},
-  {"message": "DimensionalAnalysis/Basic.lean:57:0: \"4.23.0-rc2\"",
-   "level": "info"}],
+   "level": "trace"}],
  "inputs":
  [["DimensionalAnalysis.Basic:deps",
    [["deps",
@@ -27,9 +25,9 @@
   ["Lean 4.23.0, commit ad1a017949674a947f0d6794cbf7130d642c6530",
    "2372534101328293747"],
   ["C:\\Users\\Max Bobbin\\LeanDimensionalAnalysis\\DimensionalAnalysis\\Basic.lean",
-   "5578456589933727634"],
+   "2149625742445825932"],
   ["options",
    [["-Dpp.unicode.fun=true", "11210593074386665387"],
     ["-DautoImplicit=false", "5369888039164004816"]]],
   ["Module.leanArgs: #[]", "1723"]],
- "depHash": "15562438629228474947"}
+ "depHash": "11217518162385839916"}
